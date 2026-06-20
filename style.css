@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;700;800&display=swap');
+
+:root{
+  --bg-black:#0c0c0e;
+  --bg-panel:#161318;
+  --red:#e3242b;
+  --red-dark:#8c1014;
+  --gold:#f5c518;
+  --white:#f4f1ee;
+  --gray:#8a8590;
+  --green:#39ff8c;
+  --bad:#ff5c5c;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:
+    repeating-linear-gradient(135deg, rgba(227,36,43,0.05) 0 2px, transparent 2px 40px),
+    radial-gradient(circle at 10% 0%, #1d1116 0%, var(--bg-black) 55%);
+  color:var(--white);
+  min-height:100vh;
+}
+
+h1,h2,h3,.title-font{
+  font-family:'Bebas Neue',sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+#app{max-width:980px;margin:0 auto;padding:16px;}
+
+header.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(120deg, var(--bg-panel) 70%, var(--red-dark) 140%);
+  border:2px solid var(--red);
+  clip-path:polygon(0 0, 96% 0, 100% 20%, 100% 100%, 4% 100%, 0 80%);
+  padding:16px 22px;
+  margin-bottom:18px;
+  box-shadow:0 0 22px rgba(227,36,43,.4);
+}
+
+header.topbar .brand{display:flex;align-items:center;gap:10px;}
+header.topbar .brand .emoji{font-size:30px;}
+header.topbar h1{font-size:22px;margin:0;color:var(--gold);}
+header.topbar small{font-family:'Poppins';font-weight:700;color:var(--gray);text-transform:none;letter-spacing:0;}
+
+.rank-badge{
+  font-size:12px;background:var(--bg-black);border:1px solid var(--gold);
+  color:var(--gold);padding:6px 14px;font-weight:700;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+}
+
+.xp-wrap{flex:1;margin:0 18px;max-width:260px;}
+.xp-bar-bg{background:#000;height:14px;border:1px solid var(--red-dark);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);overflow:hidden;}
+.xp-bar-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s ease;}
+.xp-label{font-size:11px;color:var(--gray);margin-top:4px;text-align:center;font-weight:700;}
+
+.streak{font-size:12px;color:var(--gold);font-weight:700;}
+
+#map-view .realm{margin-bottom:26px;}
+.realm h2{
+  color:var(--red);
+  font-size:20px;
+  border-bottom:2px solid var(--red-dark);
+  padding-bottom:6px;
+  position:relative;
+}
+.realm h2::before{content:"\2726";color:var(--gold);margin-right:8px;}
+.week-row{margin-bottom:10px;}
+.week-row h3{font-size:13px;color:var(--gray);margin:8px 0;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+
+.day-track{display:flex;flex-wrap:wrap;gap:10px;}
+
+.day-node{
+  width:64px;height:64px;
+  background:var(--bg-panel);
+  border:2px solid #3a2228;
+  clip-path:polygon(15% 0,100% 0,85% 100%,0 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;
+  transition:transform .15s ease, border-color .15s ease;
+  font-weight:800;
+}
+.day-node:hover{transform:scale(1.08) rotate(-2deg);border-color:var(--red);}
+.day-node .num{font-size:15px;}
+.day-node .stars{font-size:10px;color:var(--gold);height:12px;}
+.day-node.complete{border-color:var(--green);box-shadow:0 0 12px rgba(57,255,140,.5);}
+.day-node.next{border-color:var(--gold);box-shadow:0 0 14px rgba(245,197,24,.55);}
+
+#day-view{display:none;}
+#day-view.active{display:block;}
+#map-view.hidden{display:none;}
+
+.back-btn{
+  background:none;border:2px solid var(--gold);color:var(--gold);
+  padding:8px 16px;cursor:pointer;font-family:'Bebas Neue';font-size:14px;letter-spacing:1px;
+  clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);
+  margin-bottom:14px;
+}
+.back-btn:hover{background:var(--gold);color:var(--bg-black);}
+
+.day-header{margin-bottom:16px;}
+.day-header h2{color:var(--red);margin:0 0 4px;font-size:24px;}
+.day-header p{color:var(--gray);margin:0;font-size:14px;}
+
+.trial-card{
+  background:var(--bg-panel);
+  border:2px solid #3a2228;
+  border-left:5px solid var(--red);
+  padding:16px 18px;
+  margin-bottom:14px;
+}
+.trial-card.done{border-left-color:var(--green);}
+.trial-card h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--white);letter-spacing:.5px;}
+.trial-card .sub{font-size:12px;color:var(--gold);margin-bottom:10px;font-weight:700;}
+
+.problem{margin-bottom:12px;padding:10px;background:rgba(0,0,0,.3);border-left:2px solid var(--red-dark);}
+.problem .qtext{margin-bottom:8px;font-size:14px;}
+.problem input[type="text"], .problem textarea{
+  width:100%;padding:8px 10px;border:1px solid #3a2228;
+  background:#000;color:var(--white);font-family:'Poppins';font-size:14px;
+}
+.problem textarea{min-height:90px;resize:vertical;}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+.choice-btn{
+  background:#000;border:1px solid #3a2228;color:var(--white);
+  padding:6px 12px;cursor:pointer;font-family:'Poppins';font-weight:700;font-size:13px;
+}
+.choice-btn:hover{border-color:var(--gold);}
+.choice-btn.correct{background:var(--green);color:#0a1a0d;border-color:var(--green);}
+.choice-btn.wrong{background:var(--bad);color:#1a0a0a;border-color:var(--bad);}
+
+.check-btn,.complete-btn{
+  background:var(--red);color:var(--white);border:none;
+  padding:8px 18px;cursor:pointer;font-family:'Bebas Neue';font-weight:700;font-size:14px;letter-spacing:1px;
+  margin-top:4px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
+}
+.check-btn:hover,.complete-btn:hover{background:var(--gold);color:var(--bg-black);}
+.feedback{font-size:13px;margin-top:6px;font-weight:700;}
+.feedback.correct{color:var(--green);}
+.feedback.wrong{color:var(--bad);}
+.feedback.info{color:var(--gold);}
+
+.flavor{font-style:italic;color:var(--gray);font-size:13px;margin-bottom:10px;}
+
+.toast{
+  position:fixed;bottom:24px;right:24px;background:var(--bg-panel);
+  border:2px solid var(--gold);padding:14px 22px;
+  clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);
+  box-shadow:0 0 20px rgba(245,197,24,.5);font-weight:700;color:var(--gold);
+  font-family:'Bebas Neue';letter-spacing:1px;
+  animation:pop .25s ease, fade 2.6s ease forwards;
+}
+@keyframes pop{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+@keyframes fade{0%,80%{opacity:1;}100%{opacity:0;}}
+
+footer{text-align:center;color:var(--gray);font-size:12px;padding:30px 0 10px;}
